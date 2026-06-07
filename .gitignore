@@ -76,3 +76,14 @@ build/
 *.pid
 *.seed
 *.pid.lock
+
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.venv/
+venv/
+env/
