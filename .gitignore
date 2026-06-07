@@ -1,0 +1,78 @@
+# ==================== 敏感信息 ====================
+# 环境变量配置文件（包含密码、密钥等）
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ==================== Java / Maven ====================
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+hs_err_pid*
+replay_pid*
+.mvn/
+mvnw
+mvnw.cmd
+
+# ==================== IDE ====================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# Eclipse
+.project
+.classpath
+.settings/
+.metadata/
+bin/
+
+# ==================== Node.js / 前端 ====================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.npm/
+.yarn/
+yarn-error.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ==================== 日志 / 临时文件 ====================
+logs/
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# ==================== 系统文件 ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================== Docker ====================
+# 保留 Dockerfile 和 docker-compose.yml，仅排除运行时产生的内容
+docker/data/
+docker/logs/
+
+# ==================== 构建产物 ====================
+build/
+*.pid
+*.seed
+*.pid.lock

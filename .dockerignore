@@ -1,0 +1,40 @@
+# Node / Python
+node_modules/
+content-gen-dashboard/node_modules/
+src/main/python/__pycache__/
+*.pyc
+
+# Build artifacts
+target/
+*.jar
+*.war
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.yml
+.dockerignore
+Dockerfile
+
+# Git
+.git/
+.gitignore
+
+# Environment
+.env.local
+.env.production
+
+# Logs
+logs/
+*.log
+
+# Temp
+/tmp/
+/data/

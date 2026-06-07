@@ -1,0 +1,252 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: content-generation-system
+
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ""
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 5
+          max-wait: -1ms
+
+  # Database Configuration
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/content_gen?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    initial-size: 5
+    min-idle: 5
+    max-active: 20
+    max-wait: 60000
+
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+        use_sql_comments: true
+
+  # Quartz Configuration
+  quartz:
+    job-store-type: memory
+    properties:
+      org:
+        quartz:
+          scheduler:
+            instance-name: ContentGenScheduler
+            instance-id: AUTO
+          thread-pool:
+            thread-count: 10
+
+  # Multipart (for file uploads)
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+# AI Gateway Configuration
+ai:
+  deepseek:
+    api-url: https://api.deepseek.com/v1
+    api-key: your-api-key
+    model: deepseek-chat
+    temperature: 0.7
+    max-tokens: 2000
+  tencent:
+    app-id: your-app-id
+    app-key: your-app-key
+  doubao:
+    api-url: https://ark.cn-beijing.volces.com/api/v3
+    api-key: your-api-key
+    model: doubao-pro
+  baidu:
+    api-key: your-api-key
+    secret-key: your-secret-key
+
+# Topic Management Configuration
+topic:
+  sources:
+    ai-recommend:
+      enabled: true
+    manual:
+      enabled: true
+  hotword:
+    refresh-interval: 30
+    newrank:
+      enabled: false
+      api-key: your-newrank-api-key
+      api-secret: your-newrank-api-secret
+    baidu-index:
+      enabled: false
+      api-key: your-baidu-index-api-key
+      api-url: https://openapi.baidu.com/index/v1
+
+# Media Processing Configuration
+media:
+  image:
+    oss-endpoint: https://your-oss-endpoint.aliyuncs.com
+    oss-bucket: your-bucket-name
+    oss-access-key: your-access-key
+    oss-secret-key: your-secret-key
+    local-dir: /data/images
+    oss:
+      upload-enabled: false
+  video:
+    ffmpeg-path: /usr/local/bin/ffmpeg
+    output-dir: /data/video-output
+    default-duration: 20
+    queue:
+      max-concurrent: 2
+      max-queue-size: 100
+
+# Publish Platform Configuration
+publish:
+  scheduler:
+    jitter-enabled: true
+    jitter-range: 0.30
+  python:
+    enabled: false
+    python-path: python
+    scripts-dir: src/main/python
+  proxy:
+    pool-size: 10
+    min-healthy: 5
+    check-interval: 30000
+  platforms:
+    wechat:
+      enabled: false
+      max-daily: 1
+    zhihu:
+      enabled: false
+      max-daily: 5
+    toutiao:
+      enabled: false
+      max-daily: 10
+    xiaohongshu:
+      enabled: false
+      max-daily: 3
+    weibo:
+      enabled: false
+      max-daily: 5
+    baijia:
+      enabled: false
+      max-daily: 10
+    douyin:
+      enabled: false
+      max-daily: 3
+    bilibili:
+      enabled: false
+      max-daily: 2
+
+# WeChat Configuration
+wechat:
+  enabled: false
+  api-base: https://api.weixin.qq.com
+  accounts: []
+
+# Zhihu Configuration
+zhihu:
+  enabled: false
+  use-selenium: true
+  accounts: []
+
+# Toutiao Configuration
+toutiao:
+  enabled: false
+  accounts: []
+
+# Xiaohongshu Configuration
+xiaohongshu:
+  enabled: false
+  image:
+    local-dir: /data/xhs-images
+  accounts: []
+
+# Weibo Configuration
+weibo:
+  enabled: false
+  accounts: []
+
+# Baijia Configuration
+baijia:
+  enabled: false
+  accounts: []
+
+# Douyin Configuration
+douyin:
+  enabled: false
+  video:
+    max-duration-seconds: 600
+    max-size-mb: 500
+    upload-timeout-seconds: 600
+    local-dir: /data/douyin-videos
+  accounts: []
+
+# Bilibili Configuration
+bilibili:
+  enabled: false
+  accounts: []
+
+# Content Quality & Review Configuration
+quality:
+  evaluation:
+    min-score: 7.0
+    enable-seo: true
+    enable-safety: true
+review:
+  require-human: true
+  max-retries: 3
+
+# TTS (Text-to-Speech) Configuration
+tts:
+  aliyun:
+    app-key: your-app-key
+    access-key-id: your-access-key-id
+    access-key-secret: your-access-key-secret
+    voice: zhimiao_emo
+    output-dir: /data/tts-output
+    api-url: https://nls-gateway.cn-shanghai.aliyuncs.com/rest/v1/tts/async
+
+# Stats Aggregation
+stats:
+  aggregation:
+    enabled: true
+    cron: "0 */30 * * * ?"
+    lookback-hours: 72
+
+# Content Cache & Similarity Configuration
+contentgen:
+  cache:
+    similarity:
+      max-size: 500
+      ttl-hours: 72
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.contentgen: DEBUG
+    org.jsoup: WARN
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
